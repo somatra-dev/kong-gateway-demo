@@ -1,0 +1,18 @@
+_format_version: "3.0"
+
+services:
+  - name: product-service
+    url: http://127.0.0.1:9002
+    routes:
+      - name: product-service-route
+        paths:
+          - /api/v1/products
+        strip_path: false
+
+  - name: order-service
+    url: http://127.0.0.1:9003
+    routes:
+      - name: order-service-route
+        paths:
+          - /api/v1/orders
+        strip_path: false

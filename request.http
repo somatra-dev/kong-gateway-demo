@@ -1,0 +1,54 @@
+@kongHost = http://127.0.0.1:8000
+@productId = replace-with-product-uuid
+@orderId = replace-with-order-uuid
+
+### Create product through Kong
+POST {{kongHost}}/api/v1/products
+Content-Type: application/json
+
+{
+  "productName": "Mechanical Keyboard",
+  "price": 89.99
+}
+
+### Get all products through Kong
+GET {{kongHost}}/api/v1/products
+
+### Get product by id through Kong
+GET {{kongHost}}/api/v1/products/{{productId}}
+
+### Update product through Kong
+PUT {{kongHost}}/api/v1/products/{{productId}}
+Content-Type: application/json
+
+{
+  "productName": "Mechanical Keyboard Pro",
+  "price": 99.99
+}
+
+### Get product orders through Kong
+GET {{kongHost}}/api/v1/products/{{productId}}/orders
+
+### Delete product through Kong
+DELETE {{kongHost}}/api/v1/products/{{productId}}
+
+### Create order through Kong
+POST {{kongHost}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "productUuid": "{{productId}}",
+  "quantity": 2
+}
+
+### Get all orders through Kong
+GET {{kongHost}}/api/v1/orders
+
+### Get order by id through Kong
+GET {{kongHost}}/api/v1/orders/{{orderId}}
+
+### Get orders by product id through Kong
+GET {{kongHost}}/api/v1/orders/product/{{productId}}
+
+### Delete order through Kong
+DELETE {{kongHost}}/api/v1/orders/{{orderId}}

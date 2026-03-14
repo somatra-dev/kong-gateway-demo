@@ -1,0 +1,2 @@
+include("product-service")
+include("order-service")
