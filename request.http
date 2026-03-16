@@ -1,5 +1,5 @@
 @kongHost = http://127.0.0.1:8000
-@productId = replace-with-product-uuid
+@productId = a7101083-1133-4d58-9369-615b38feb6d7
 @orderId = replace-with-order-uuid
 
 ### Create product through Kong
